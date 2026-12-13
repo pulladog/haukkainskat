@@ -9,7 +9,7 @@ function parseGroup($, heading) {
   let result = null;
   $(".group").each((_, el) => {
     const g = $(el);
-    if (!txt($, g.find(".groupHeading")).toLocaleLowerCase("fi").includes(heading.toLocaleLowerCase("fi"))) return;
+    if (txt($, g.find(".groupHeading")).toLocaleLowerCase("fi") !== heading.toLocaleLowerCase("fi")) return;
     const teams = [];
     g.find("table.groupStandings tr").each((i, tr) => {
       if (i === 0) return;
